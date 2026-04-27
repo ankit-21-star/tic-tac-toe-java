@@ -1,14 +1,41 @@
+import java.util.Random;
+
 public class Main {
     public static void main(String[] args) {
+
         char[][] board = new char[3][3];
 
+        // Initialize board
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 board[i][j] = '-';
             }
         }
 
-        System.out.println("Tic-Tac-Toe Board:");
+        // UC2: Toss
+        Random rand = new Random();
+        int toss = rand.nextInt(2); // 0 or 1
+
+        char player1Symbol, player2Symbol;
+        int currentPlayer;
+
+        if (toss == 0) {
+            System.out.println("Player 1 starts first!");
+            player1Symbol = 'X';
+            player2Symbol = 'O';
+            currentPlayer = 1;
+        } else {
+            System.out.println("Player 2 starts first!");
+            player1Symbol = 'O';
+            player2Symbol = 'X';
+            currentPlayer = 2;
+        }
+
+        System.out.println("Player 1 Symbol: " + player1Symbol);
+        System.out.println("Player 2 Symbol: " + player2Symbol);
+
+        // Print board
+        System.out.println("\nTic-Tac-Toe Board:");
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 System.out.print(board[i][j] + " ");
