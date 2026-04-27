@@ -1,6 +1,16 @@
 import java.util.Random;
+import java.util.Scanner;
 
 public class Main {
+
+    // UC3: Method to take user input
+    public static int getUserInput() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a slot number (1-9): ");
+        int slot = sc.nextInt();
+        return slot;
+    }
+
     public static void main(String[] args) {
 
         char[][] board = new char[3][3];
@@ -14,7 +24,7 @@ public class Main {
 
         // UC2: Toss
         Random rand = new Random();
-        int toss = rand.nextInt(2); // 0 or 1
+        int toss = rand.nextInt(2);
 
         char player1Symbol, player2Symbol;
         int currentPlayer;
@@ -33,6 +43,10 @@ public class Main {
 
         System.out.println("Player 1 Symbol: " + player1Symbol);
         System.out.println("Player 2 Symbol: " + player2Symbol);
+
+        // UC3: Take input
+        int slot = getUserInput();
+        System.out.println("You selected slot: " + slot);
 
         // Print board
         System.out.println("\nTic-Tac-Toe Board:");
