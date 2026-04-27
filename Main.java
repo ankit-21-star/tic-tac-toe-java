@@ -3,12 +3,19 @@ import java.util.Scanner;
 
 public class Main {
 
-    // UC3: Method to take user input
+    // UC3: Get user input
     public static int getUserInput() {
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter a slot number (1-9): ");
         int slot = sc.nextInt();
         return slot;
+    }
+
+    // UC4: Convert slot to row and column
+    public static int[] convertSlotToIndex(int slot) {
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
+        return new int[]{row, col};
     }
 
     public static void main(String[] args) {
@@ -46,7 +53,13 @@ public class Main {
 
         // UC3: Take input
         int slot = getUserInput();
-        System.out.println("You selected slot: " + slot);
+
+        // UC4: Convert slot
+        int[] position = convertSlotToIndex(slot);
+        int row = position[0];
+        int col = position[1];
+
+        System.out.println("Row: " + row + ", Column: " + col);
 
         // Print board
         System.out.println("\nTic-Tac-Toe Board:");
