@@ -18,6 +18,19 @@ public class Main {
         return new int[]{row, col};
     }
 
+    // UC5: Validate move
+    public static boolean isValidMove(char[][] board, int row, int col) {
+        // Check bounds
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
+        // Check if cell is empty
+        if (board[row][col] != '-') {
+            return false;
+        }
+        return true;
+    }
+
     public static void main(String[] args) {
 
         char[][] board = new char[3][3];
@@ -51,15 +64,20 @@ public class Main {
         System.out.println("Player 1 Symbol: " + player1Symbol);
         System.out.println("Player 2 Symbol: " + player2Symbol);
 
-        // UC3: Take input
+        // UC3: Input
         int slot = getUserInput();
 
-        // UC4: Convert slot
-        int[] position = convertSlotToIndex(slot);
-        int row = position[0];
-        int col = position[1];
+        // UC4: Convert
+        int[] pos = convertSlotToIndex(slot);
+        int row = pos[0];
+        int col = pos[1];
 
-        System.out.println("Row: " + row + ", Column: " + col);
+        // UC5: Validate
+        if (isValidMove(board, row, col)) {
+            System.out.println("Valid move!");
+        } else {
+            System.out.println("Invalid move! Try again.");
+        }
 
         // Print board
         System.out.println("\nTic-Tac-Toe Board:");
