@@ -29,31 +29,51 @@ public class Main {
         board[row][col] = symbol;
     }
 
-    // UC7: Computer random move
+    // UC7
     public static void computerMove(char[][] board, char symbol) {
-        int slot, row, col;
-
         while (true) {
-            slot = rand.nextInt(9) + 1; // 1–9
+            int slot = rand.nextInt(9) + 1;
             int[] pos = convertSlotToIndex(slot);
-            row = pos[0];
-            col = pos[1];
 
-            if (isValidMove(board, row, col)) {
+            if (isValidMove(board, pos[0], pos[1])) {
                 System.out.println("Computer chose slot: " + slot);
-                placeMove(board, row, col, symbol);
+                placeMove(board, pos[0], pos[1], symbol);
                 break;
             }
         }
     }
 
-    // Print board
-    public static void printBoard(char[][] board) {
-        System.out.println("\nTic-Tac-Toe Board:");
+    // UC8: Check Win
+    public static boolean checkWin(char[][] board, char symbol) {
         for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
+            if ((board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) ||
+                (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol)) {
+                return true;
             }
+        }
+
+        if ((board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) ||
+            (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol)) {
+            return true;
+        }
+
+        return false;
+    }
+
+    // UC8: Check Draw
+    public static boolean isDraw(char[][] board) {
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++)
+                if (board[i][j] == '-')
+                    return false;
+        return true;
+    }
+
+    public static void printBoard(char[][] board) {
+        System.out.println("\nBoard:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++)
+                System.out.print(board[i][j] + " ");
             System.out.println();
         }
     }
@@ -62,16 +82,15 @@ public class Main {
 
         char[][] board = new char[3][3];
 
-        // Initialize board
         for (int i = 0; i < 3; i++)
             for (int j = 0; j < 3; j++)
                 board[i][j] = '-';
 
-        // UC2: Toss
-        int toss = rand.nextInt(2);
+        // Toss
         char playerSymbol, computerSymbol;
+        boolean playerTurn = rand.nextInt(2) == 0;
 
-        if (toss == 0) {
+        if (playerTurn) {
             System.out.println("You start first!");
             playerSymbol = 'X';
             computerSymbol = 'O';
@@ -81,27 +100,47 @@ public class Main {
             computerSymbol = 'X';
         }
 
-        System.out.println("Your Symbol: " + playerSymbol);
-        System.out.println("Computer Symbol: " + computerSymbol);
-
         printBoard(board);
 
-        // One round demo (you + computer)
-        // Player move
-        int slot = getUserInput();
-        int[] pos = convertSlotToIndex(slot);
+        // UC8: Game loop
+        while (true) {
 
-        if (isValidMove(board, pos[0], pos[1])) {
-            placeMove(board, pos[0], pos[1], playerSymbol);
-        } else {
-            System.out.println("Invalid move!");
+            if (playerTurn) {
+                int slot = getUserInput();
+                int[] pos = convertSlotToIndex(slot);
+
+                if (isValidMove(board, pos[0], pos[1])) {
+                    placeMove(board, pos[0], pos[1], playerSymbol);
+                } else {
+                    System.out.println("Invalid move! Try again.");
+                    continue;
+                }
+
+                if (checkWin(board, playerSymbol)) {
+                    printBoard(board);
+                    System.out.println("You win!");
+                    break;
+                }
+
+            } else {
+                computerMove(board, computerSymbol);
+
+                if (checkWin(board, computerSymbol)) {
+                    printBoard(board);
+                    System.out.println("Computer wins!");
+                    break;
+                }
+            }
+
+            printBoard(board);
+
+            if (isDraw(board)) {
+                System.out.println("It's a draw!");
+                break;
+            }
+
+            // Switch turn
+            playerTurn = !playerTurn;
         }
-
-        printBoard(board);
-
-        // Computer move
-        computerMove(board, computerSymbol);
-
-        printBoard(board);
     }
 }
