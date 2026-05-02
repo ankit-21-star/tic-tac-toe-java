@@ -7,8 +7,7 @@ public class Main {
     public static int getUserInput() {
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter a slot number (1-9): ");
-        int slot = sc.nextInt();
-        return slot;
+        return sc.nextInt();
     }
 
     // UC4: Convert slot to row and column
@@ -20,15 +19,26 @@ public class Main {
 
     // UC5: Validate move
     public static boolean isValidMove(char[][] board, int row, int col) {
-        // Check bounds
         if (row < 0 || row > 2 || col < 0 || col > 2) {
             return false;
         }
-        // Check if cell is empty
-        if (board[row][col] != '-') {
-            return false;
+        return board[row][col] == '-';
+    }
+
+    // UC6: Place move on board
+    public static void placeMove(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
+
+    // Print board (reuse)
+    public static void printBoard(char[][] board) {
+        System.out.println("\nTic-Tac-Toe Board:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
         }
-        return true;
     }
 
     public static void main(String[] args) {
@@ -75,17 +85,16 @@ public class Main {
         // UC5: Validate
         if (isValidMove(board, row, col)) {
             System.out.println("Valid move!");
+
+            // UC6: Place move
+            char symbol = (currentPlayer == 1) ? player1Symbol : player2Symbol;
+            placeMove(board, row, col, symbol);
+
         } else {
             System.out.println("Invalid move! Try again.");
         }
 
-        // Print board
-        System.out.println("\nTic-Tac-Toe Board:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println();
-        }
+        // Print updated board
+        printBoard(board);
     }
 }
