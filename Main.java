@@ -3,34 +3,51 @@ import java.util.Scanner;
 
 public class Main {
 
-    // UC3: Get user input
+    static Scanner sc = new Scanner(System.in);
+    static Random rand = new Random();
+
+    // UC3
     public static int getUserInput() {
-        Scanner sc = new Scanner(System.in);
         System.out.print("Enter a slot number (1-9): ");
         return sc.nextInt();
     }
 
-    // UC4: Convert slot to row and column
+    // UC4
     public static int[] convertSlotToIndex(int slot) {
         int row = (slot - 1) / 3;
         int col = (slot - 1) % 3;
         return new int[]{row, col};
     }
 
-    // UC5: Validate move
+    // UC5
     public static boolean isValidMove(char[][] board, int row, int col) {
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
-        return board[row][col] == '-';
+        return row >= 0 && row <= 2 && col >= 0 && col <= 2 && board[row][col] == '-';
     }
 
-    // UC6: Place move on board
+    // UC6
     public static void placeMove(char[][] board, int row, int col, char symbol) {
         board[row][col] = symbol;
     }
 
-    // Print board (reuse)
+    // UC7: Computer random move
+    public static void computerMove(char[][] board, char symbol) {
+        int slot, row, col;
+
+        while (true) {
+            slot = rand.nextInt(9) + 1; // 1–9
+            int[] pos = convertSlotToIndex(slot);
+            row = pos[0];
+            col = pos[1];
+
+            if (isValidMove(board, row, col)) {
+                System.out.println("Computer chose slot: " + slot);
+                placeMove(board, row, col, symbol);
+                break;
+            }
+        }
+    }
+
+    // Print board
     public static void printBoard(char[][] board) {
         System.out.println("\nTic-Tac-Toe Board:");
         for (int i = 0; i < 3; i++) {
@@ -46,55 +63,45 @@ public class Main {
         char[][] board = new char[3][3];
 
         // Initialize board
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++)
                 board[i][j] = '-';
-            }
-        }
 
         // UC2: Toss
-        Random rand = new Random();
         int toss = rand.nextInt(2);
-
-        char player1Symbol, player2Symbol;
-        int currentPlayer;
+        char playerSymbol, computerSymbol;
 
         if (toss == 0) {
-            System.out.println("Player 1 starts first!");
-            player1Symbol = 'X';
-            player2Symbol = 'O';
-            currentPlayer = 1;
+            System.out.println("You start first!");
+            playerSymbol = 'X';
+            computerSymbol = 'O';
         } else {
-            System.out.println("Player 2 starts first!");
-            player1Symbol = 'O';
-            player2Symbol = 'X';
-            currentPlayer = 2;
+            System.out.println("Computer starts first!");
+            playerSymbol = 'O';
+            computerSymbol = 'X';
         }
 
-        System.out.println("Player 1 Symbol: " + player1Symbol);
-        System.out.println("Player 2 Symbol: " + player2Symbol);
+        System.out.println("Your Symbol: " + playerSymbol);
+        System.out.println("Computer Symbol: " + computerSymbol);
 
-        // UC3: Input
+        printBoard(board);
+
+        // One round demo (you + computer)
+        // Player move
         int slot = getUserInput();
-
-        // UC4: Convert
         int[] pos = convertSlotToIndex(slot);
-        int row = pos[0];
-        int col = pos[1];
 
-        // UC5: Validate
-        if (isValidMove(board, row, col)) {
-            System.out.println("Valid move!");
-
-            // UC6: Place move
-            char symbol = (currentPlayer == 1) ? player1Symbol : player2Symbol;
-            placeMove(board, row, col, symbol);
-
+        if (isValidMove(board, pos[0], pos[1])) {
+            placeMove(board, pos[0], pos[1], playerSymbol);
         } else {
-            System.out.println("Invalid move! Try again.");
+            System.out.println("Invalid move!");
         }
 
-        // Print updated board
+        printBoard(board);
+
+        // Computer move
+        computerMove(board, computerSymbol);
+
         printBoard(board);
     }
 }
